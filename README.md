@@ -9,24 +9,23 @@ An agent skill that writes and reviews technical teaching material: lessons, tut
 
 ## Install
 
+Install it with the [skills CLI](https://github.com/vercel-labs/skills). You need Node.js 22.20 or later.
+
+```bash
+npx skills add s-bhatla/teacher-pro -g -s teacher-pro
+```
+
+The CLI asks which agents to install the skill for. To skip the questions, run `./install.sh` from a clone of this repo:
+
 ```bash
 git clone https://github.com/s-bhatla/teacher-pro
 cd teacher-pro
 ./install.sh
 ```
 
-The script copies `skills/teacher-pro` to each agent that it finds, and skips the other:
+The script runs the same CLI command. It puts the skill in `~/.agents/skills/teacher-pro`, which omp, Codex, Cursor and Gemini CLI read. If Claude Code is installed, the script also adds a link at `~/.claude/skills/teacher-pro`. You can run it again. Start a new session to load the skill.
 
-1. Claude Code: `~/.claude/skills/teacher-pro`
-2. omp: `~/.omp/agent/skills/teacher-pro`
-
-You can run it again. It replaces the old copy. Start a new session to load the skill.
-
-You can also install it with the [skills CLI](https://github.com/vercel-labs/skills):
-
-```bash
-npx skills add s-bhatla/teacher-pro -g
-```
+To update the skill later, run `npx skills update teacher-pro -g`.
 
 ## Use
 

@@ -1,32 +1,17 @@
 #!/bin/sh
-# Installs the teacher-pro skill for Claude Code and omp. You can run it again.
+# Installs the teacher-pro skill with the skills CLI (https://github.com/vercel-labs/skills).
+# You can run it again. Needs Node 22.20 or later.
 set -eu
-cd "$(dirname "$0")"
-src=skills/teacher-pro
-found=0
 
-# Replace $1/teacher-pro with a fresh copy, so files removed from the repo go too.
-put() {
-  mkdir -p "$1"
-  rm -rf "$1/teacher-pro"
-  cp -R "$src" "$1/teacher-pro"
-  echo "    installed: $1/teacher-pro"
-  found=1
-}
+command -v npx >/dev/null || { echo "teacher-pro: install Node.js 22.20 or later first" >&2; exit 1; }
 
-echo "1/2 Claude Code: ~/.claude/skills/teacher-pro"
+# codex is a "universal" agent: the CLI puts the skill in ~/.agents/skills,
+# which omp, Codex, Cursor and Gemini CLI read. Claude Code gets a symlink to it.
+agents=codex
 if [ -d "$HOME/.claude" ] || command -v claude >/dev/null; then
-  put "$HOME/.claude/skills"
-else
-  echo "    skipped: ~/.claude not found"
+  agents="$agents claude-code"
 fi
 
-echo "2/2 omp: ~/.omp/agent/skills/teacher-pro"
-if [ -d "$HOME/.omp/agent" ] || command -v omp >/dev/null; then
-  put "$HOME/.omp/agent/skills"
-else
-  echo "    skipped: ~/.omp/agent not found"
-fi
-
-[ "$found" = 1 ] || { echo "teacher-pro: install Claude Code or omp first" >&2; exit 1; }
-echo "Done. Start a new Claude Code or omp session to load the skill."
+# shellcheck disable=SC2086  # word-split the agent list on purpose
+npx -y skills@1.7.2 add s-bhatla/teacher-pro -g -y -s teacher-pro -a $agents
+echo "Done. Start a new agent session to load the skill."
